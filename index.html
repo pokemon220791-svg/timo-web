@@ -109,7 +109,10 @@ header h1{font-size:21px;margin:0;line-height:1.05;text-shadow:0 2px 0 #8f1708;l
 <body>
 <div class="wrap">
 <header><div class="ball"></div><div><h1>Pokémon Journey</h1><small>TIMO Math · Grade 2 – 7</small></div><div class="tools"><button class="b3d sm" id="snd" onclick="togSnd()" aria-label="Sound effects">🔊</button><button class="b3d sm off" id="mus" onclick="togMus()" aria-label="Music">🎵</button><div class="tot">Total<b id="tot">0</b></div></div></header>
-<button class="b3d sm" id="bk" onclick="home()" style="display:none;margin:12px 0 0">🏠 Back to Home</button>
+<div id="stageNav" style="display:none;gap:8px;align-items:center;margin-top:12px">
+  <button class="b3d sm" id="bk" onclick="home()">🏠 Back to Home</button>
+  <button class="b3d sm grn" id="nextStage" onclick="nextStage()">Next Stage ▶</button>
+</div>
 <div id="app"></div>
 </div>
 <script>
@@ -674,7 +677,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.b3d');if(
 const total=()=>best.reduce((a,b)=>a+(b?b.s:0),0);
 function burst(n,x,y){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const E=['⭐','✨','🎉','⚡','🔥','💧','🌟'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='cf';e.textContent=E[i%E.length];e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--x',(Math.random()*340-170)+'px');e.style.setProperty('--y',(Math.random()*-260-40)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1200)}}
 function home(){
- $('bk').style.display='none';
+ $('stageNav').style.display='none';
  $('tot').textContent=total();tools();
  const cols=['#ff5a4d','#3b82f6','#16a34a','#f59e0b','#8b5cf6'];
  let h=`<div class="card hero"><h2>🗺️ Choose your next stage!</h2><p>Play any stage you like – beat each exam to catch its Pokémon.</p><div class="chips"><span class="chip" style="background:#16a34a">Correct +10</span><span class="chip" style="background:#ef4444">Wrong −5</span><span class="chip" style="background:#3b82f6">All stages unlocked</span></div></div><div style="margin-top:18px">`;
@@ -683,7 +686,15 @@ function home(){
   h+=`<div class="stop ${i%2?'r':'l'}"><button class="b3d node ${o?'':'lock'} ${i==curIdx?'cur':''}" ${o?`onclick="start(${i})"`:'disabled'}><span class="badge" style="background:${o?'':'#ddd'}"><i style="background:${cols[i%5]}">${i+1}</i>${o?s.pk:'🔒'}</span><span><b>${s.n}</b><small>${s.d} · ${s.qs.length} questions · meet ${s.nm}</small><br>${b?`<span class="stars">${'★'.repeat(b.st)}${'☆'.repeat(3-b.st)}</span> <small>best ${b.s}</small>`:'<small>Not played yet</small>'}</span></button></div>${i<S.length-1?'<div class="steps">· · ·</div>':''}`});
  $('app').innerHTML=h+'</div>';
 }
-function start(i){$('bk').style.display='block';ctx();SFX.go();cur=i;qi=0;sc=0;ok=0;show()}
+function start(i){
+ ctx();SFX.go();cur=i;qi=0;sc=0;ok=0;
+ $('stageNav').style.display='flex';
+ const ns=$('nextStage');
+ ns.disabled=cur>=S.length-1;
+ ns.textContent=cur>=S.length-1?'Final Stage': 'Next Stage ▶';
+ show();
+}
+function nextStage(){if(cur < S.length-1)start(cur+1)}
 function show(){
  const s=S[cur],q=s.qs[qi],n=s.qs.length,hp=Math.max(0,100-ok/n*100);lock=false;
  $('app').innerHTML=`<div class="card" id="bc" style="margin-top:14px"><div class="foe"><div class="sprite" id="sp">${s.pk}</div><div class="fi"><div><span>${s.nm}</span><span>Lv.${qi+1}</span></div><div class="hp ${hp<35?'lo':''}"><i id="hpb" style="width:${hp}%"></i></div></div></div>
