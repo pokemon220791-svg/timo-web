@@ -85,8 +85,8 @@ header h1{font-size:20px;margin:0;line-height:1.05;text-shadow:0 2px 0 #8f1708;l
 <body>
 <div class="wrap">
 <header><div class="ball"></div><div><h1>Pokémon Journey</h1><small>TIMO Math · Grade 2 – 7</small></div><div class="tools"><button class="b3d sm" id="snd" onclick="togSnd()" aria-label="Sound effects">🔊</button><button class="b3d sm off" id="mus" onclick="togMus()" aria-label="Music">🎵</button><div class="tot">Total<b id="tot">0</b></div></div></header>
-<button class="b3d sm" id="bk" onclick="home()" style="display:none;margin-top:12px">🏠 Back to Home</button>
 <div id="app"></div>
+<button class="b3d sm" id="bk" onclick="home()" style="display:none;margin:18px auto">🏠 Back to Home</button>
 </div>
 <script>
 const star='<svg width="170" height="160" viewBox="0 0 170 160"><path d="M85 8 L128 148 L12 62 L158 62 L42 148Z" fill="none" stroke="#e3350d" stroke-width="3"/></svg>';
@@ -659,7 +659,7 @@ function home(){
   h+=`<div class="stop ${i%2?'r':'l'}"><button class="b3d node ${o?'':'lock'} ${i==curIdx?'cur':''}" ${o?`onclick="start(${i})"`:'disabled'}><span class="badge" style="background:${o?'':'#ddd'}"><i style="background:${cols[i%5]}">${i+1}</i>${o?s.pk:'🔒'}</span><span><b>${s.n}</b><small>${s.d} · ${s.qs.length} questions · meet ${s.nm}</small><br>${b?`<span class="stars">${'★'.repeat(b.st)}${'☆'.repeat(3-b.st)}</span> <small>best ${b.s}</small>`:'<small>Not played yet</small>'}</span></button></div>${i<S.length-1?'<div class="steps">· · ·</div>':''}`});
  $('app').innerHTML=h+'</div>';
 }
-function start(i){$('bk').style.display='';ctx();SFX.go();cur=i;qi=0;sc=0;ok=0;show()}
+function start(i){$('bk').style.display='block';ctx();SFX.go();cur=i;qi=0;sc=0;ok=0;show()}
 function show(){
  const s=S[cur],q=s.qs[qi],n=s.qs.length,hp=Math.max(0,100-ok/n*100);lock=false;
  $('app').innerHTML=`<div class="card" id="bc" style="margin-top:14px"><div class="foe"><div class="sprite" id="sp">${s.pk}</div><div class="fi"><div><span>${s.nm}</span><span>Lv.${qi+1}</span></div><div class="hp ${hp<35?'lo':''}"><i id="hpb" style="width:${hp}%"></i></div></div></div>
